@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Воркбук: мотивационное письмо</title>
+<style>
+:root{--bg:#f2f4f8;--fg:#1b2540;--mut:#586078;--card:#fff;--acc:#2a4fd8;--soft:#e6ebfb;--bd:#d3d9e8;--line:#e3e8f4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121726;--fg:#e7eaf5;--mut:#9aa3bd;--card:#1a2033;--acc:#8ea5ff;--soft:#232c4a;--bd:#32395a;--line:#262d47;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121726;--fg:#e7eaf5;--mut:#9aa3bd;--card:#1a2033;--acc:#8ea5ff;--soft:#232c4a;--bd:#32395a;--line:#262d47;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:740px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+h1{font-size:1.6rem;margin:.2em 0}
+h2{font-size:1.35rem;margin:.6em 0 .2em}
+.sub{color:var(--mut);margin:0 0 12px}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin:12px 0}
+.goal{background:var(--soft);border-radius:8px;padding:10px 12px;margin:8px 0 14px}
+label{display:block;margin:14px 0 4px;font-weight:600}
+label small{display:block;font-weight:400;color:var(--mut)}
+textarea{width:100%;margin-top:6px;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--card) repeating-linear-gradient(transparent,transparent 25px,var(--line) 25px,var(--line) 26px);color:var(--fg);font:inherit;line-height:26px;resize:vertical}
+textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.c{display:block;font-size:.8rem;color:var(--mut);font-weight:400}
+.c.ok{color:#1c8a4f}.c.no{color:#c2410c}
+details{border:1px dashed var(--bd);border-radius:8px;padding:8px 12px;margin:14px 0}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;font:inherit;font-size:.88rem;background:var(--soft);padding:10px;border-radius:6px}
+.btn{border:1px solid var(--acc);background:var(--acc);color:var(--bg);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.btn.g{background:transparent;color:var(--acc)}
+.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:8px 0}
+.ck input{margin-top:5px}
+.ex{border-left:4px solid var(--acc);padding:2px 12px;color:var(--mut);margin:12px 0}
+.nv{display:flex;justify-content:space-between;margin-top:16px}
+#pr{display:none}
+@media print{body>*{display:none}body>#pr{display:block;white-space:pre-wrap;font:11pt/1.4 "Times New Roman",serif;color:#000;background:#fff}}
+</style></head><body>
+<div class="w">
+<h1>Воркбук: мотивационное письмо</h1>
+<p class="sub">Проходите шаги по порядку. Всё, что вы пишете, сохраняется в этом браузере. Письмо пишете вы сами, ИИ только задаёт вопросы и проверяет.</p>
+<div class="bar"><i id="pb"></i></div>
+<nav id="nav" aria-label="Шаги"></nav>
+<main id="m"></main>
+<p class="sub">Требования стипендий меняются. Объём, формат и дедлайн всегда сверяйте с официальным Call. <button class="btn g" id="rs">Очистить все ответы</button></p>
+</div>
+<div id="pr"></div>
+<script>
+const BASE="Ты наставник по мотивационным письмам. Я готовлю письмо для: [стипендия, программа, вуз, страна]. Мой бэкграунд: [2–3 строки]. Правила: письмо за меня не пиши, задавай ОДИН вопрос за раз, на общие ответы уточняй («Например? Когда? Что именно ты сделал?»), ничего не выдумывай, сохраняй мои формулировки. Скажи «готов» и задай первый вопрос.";
+const S=[
+{t:"Паспорт",g:"Узнайте правила до того, как писать: у каждой программы свой объём и формат.",
+f:[["stip","Стипендия, программа, вуз, страна","DAAD, Stipendium Hungaricum, CSC, Erasmus Mundus. Название программы точно, как на сайте.",2],
+["lim","Лимит объёма, язык, формат","Из официального Call. Если лимита нет, целитесь в 1 страницу (около 450–550 слов).",2],
+["ddl","Три даты: черновик, отзыв, отправка","Подача занимает недели: начните минимум за 2 месяца.",2],["ai","Правила программы по ИИ","Прочитайте Call: разрешён ли ИИ и для чего. Если не сказано, пишите сами, ИИ только для вопросов и грамматики.",2]],
+p:"Вот требования к письму из официального Call: [вставить]. Задай мне вопросы, всё ли я учёл (объём, язык, формат, дополнительные пункты), и составь список того, что мне ещё нужно уточнить."},
+{t:"Брейнсторм",g:"Выпишите всё подряд, отбирать будем потом. Пишите без редактуры.",
+f:[["pa","Прошлое","Проекты, работа, волонтёрство, ошибки и что вы из них вынесли",5],
+["pr","Настоящее","Чем занимаетесь, какую проблему заметили в работе или учёбе",4],
+["fu","Будущее","Чего хотите добиться через 5–10 лет",4],
+["t5","Задание: 5 фактов, которых НЕТ в CV","Подчеркните лучшие моменты выше. Они станут материалом письма.",4]],
+p:"Проведи со мной интервью из 10 вопросов, по одному: прошлое, настоящее, будущее. Пропускай то, что видно в CV. Спрашивай про моменты, где я чему-то научился, ошибся или заметил проблему. В конце выпиши 8 фактов моими словами."},
+{t:"Банк фактов",g:"Письмо строится только из фактов, которые вы можете подтвердить и защитить на собеседовании.",f:[["fa","Мои факты, по одному в строке","Формат: что было, когда, цифра или имя, чем подтверждается (диплом, сертификат, ссылка). Цифры и имена из письма будут сверены с этим списком.",9]],p:"Вот мои факты: [список]. По каждому спроси, чем он подтверждается и что именно я сделал лично. Отметь расплывчатые факты и задай по одному уточняющему вопросу."},
+{t:"Миссия",g:"Диплом не цель, а ступенька. Миссия отвечает: зачем это нужно не только мне? Комиссии вкладывают деньги и хотят видеть отдачу.",
+f:[["ch","Цепочка «зачем?» (минимум 5 раз)","Хочу поступить на … , зачем? → … , зачем? → … Остановитесь, когда ответ полезен не только вам.",7],
+["mi","Моя миссия в одном предложении","Кому, кроме меня, это поможет и как? Только правда о вас, без выдумок.",2]],
+ex:"Пример: «магистратура по Green Software → вернуться → открыть школу экологичного кода в родном регионе». Другой: «защищать права девушек в IT → стать ментором дома».",
+p:"Помоги найти мою миссию. Моя фраза: «Я хочу поступить на [программа], чтобы …». Задавай «зачем?» по цепочке, по одному вопросу, пока не дойдём до пользы для других. Спроси, чего не хватает в моей стране или сфере. В конце дай 3 варианта миссии в одном предложении, я выберу."},
+{t:"Программа",g:"Откройте handbook и читайте ОПИСАНИЯ курсов, не названия. Комиссия увидит свои формулировки вашими словами.",
+f:[["k1","Курс 1: название, что уже умею (с примером), чему хочу научиться","",3],
+["k2","Курс 2: то же","",3],["k3","Курс 3: то же","",3],
+["pf","Профессор или лаборатория и чем их работа важна для вас","Найдите публикации. Назовите имя.",2],
+["gp","Чего нет в вашей стране или вузе в вашей сфере","Оборудование, методы, данные, преподаватели. Конкретно про вас, без политических лозунгов.",3],
+["co","Почему именно эта страна (связь с профессией)","Не «красивая страна», а сильная сторона в вашей области.",2]],
+p:"Вот описания курсов: [вставить]. По каждому курсу спроси: что я уже делал по этой теме (пример)? Чему хочу научиться и зачем для моей миссии [миссия]? В конце дай таблицу, используя только мои ответы."},
+{t:"Блоки v1",g:"Первый черновик по блокам. Держитесь бюджета слов. Не пересказывайте CV: пишите, чему вас научил опыт.",
+ex:"Было: «С детства мечтала учиться за границей. Ваш университет один из лучших в мире». Стало: «Три года я писала код для школьных платформ и заметила: устаревшие серверы тратят больше ресурсов, чем требует задача. Курс Sustainable Software Design разбирает именно это, и я хочу научиться измерять энергозатраты кода и преподавать это коллегам дома». (вымышленный пример)",
+f:[["b1","1. Зацепка и миссия (50–70 слов)","Конкретная ситуация или проблема, затем ваша миссия.",4,[50,70]],
+["b2","2. Навыки, не CV (70–90)","Чему научил опыт. Одна история с фактом или цифрой.",5,[70,90]],
+["b3","3. Как возник интерес (60–80)","Проект, диплом, наблюдение. При смене сферы объясните переход.",4,[60,80]],
+["b4","4. Идея проекта или диплома (50–70)","Грубая тема и связь с конкретным профессором.",4,[50,70]],
+["b5","5. Почему программа, вуз, страна (90–120)","2–3 курса из шага 4 и что нужно вам и недоступно дома.",6,[90,120]],
+["b6","6. План после (60–80)","Куда вернётесь, какая должность, какой первый шаг.",4,[60,80]],
+["b7","7. Что вы даёте и заключение (50–70)","Вклад в группу или кафедру. Для стипендии: почему вложение в вас окупится.",4,[50,70]]],
+p:"Вот мой блок письма: [блок]. Не переписывай. Задай мне по одному вопросу, которые помогут сделать его конкретнее: где нужен пример, цифра, название. Укажи общие фразы."},
+{t:"Слабые места",g:"Назовите слабое место прямо и закройте реальным фактом. Оправдания не нужны.",
+f:[["wk","Мои слабые места","Низкий IELTS, смена сферы, перерыв, возраст, мало опыта, средний GPA",3],
+["fx","Какой реальный факт это компенсирует","Пример: слабый IELTS, но вёл переписку с иностранными офисами, переводил, репетиторствовал",4],
+["tr","Трудности как сила (если есть)","Факт, вывод, результат. Без жалоб.",3]],
+p:"Помоги найти, чем закрыть мои слабые места: [список]. По каждому спроси, какой реальный опыт показывает, что это не проблема. В конце дай по одному факту для письма."},
+{t:"Проверка",g:"Три теста и чек-лист. Отметьте только то, что действительно выполнено.",
+ck:["Тест замены: если поставить другой вуз, аргументы перестают работать","Тест CV: вычеркнув пересказ CV, я не потеряю смысл","Тест «ну и что?»: каждый абзац отвечает, зачем это комиссии","Я чётко представил(а) себя и программу","Объяснил(а) интерес к специальности и связь опыта с обучением","Назвал(а) страну, вуз и программу с конкретными причинами","Упомянул(а) 2–3 курса и профессора","Есть конкретный план после выпуска","Показал(а) вклад в сообщество","Соблюдены лимит слов, язык, формат и дата"],
+f:[["fb","Что исправлю по итогам проверки","Покажите письмо другу, преподавателю или выпускнику программы",4]],
+p:"Вот мой черновик: [текст]. Не переписывай. Проверь: 1) где пересказ CV, 2) где нет ответа на «ну и что?», 3) клише, 4) тест замены, 5) разрывы в логике, 6) где не хватает примера. К каждому замечанию процитируй место и задай вопрос, который поможет исправить."},
+{t:"Автопроверка",g:"Программа ищет в тексте признаки шаблонности и «машинного» стиля, пересказ CV и расхождения с банком фактов и говорит, что исправить. Это подсказки, а не приговор: надёжно определить ИИ-текст нельзя, а оригинальность по интернету здесь не проверяется.",an:1,f:[["cv","Текст вашего CV (необязательно, для сравнения)","Остаётся только в вашем браузере.",5]],p:"Вот мой черновик и замечания автопроверки: [вставить]. Не переписывай. По каждому замечанию задай мне один вопрос, который поможет заменить общую фразу конкретным фактом из моего банка фактов."},
+{t:"Интервью",g:"Письма могут обсуждать на собеседовании. Отвечайте своими словами, не глядя в письмо.",f:[["i1","Почему именно эта программа и этот вуз, а не похожая в другой стране?","",3],["i2","Расскажите о проекте из письма: что именно вы сделали лично?","",3],["i3","Почему вы меняете сферу или продолжаете эту? (или: как вы объясните слабое место)","",3],["i4","Какой первый шаг после возвращения и кто вам поможет?","",3],["i5","Какой курс программы важнее всего и почему?","",3],["i6","Расскажите о неудаче и чему она вас научила","",3],["i7","Что вы дадите группе и университету?","",3]],p:"Ты член комиссии. Вот моё письмо: [текст]. Задавай по одному вопросу по нему, на общие ответы уточняй и проси пример. После 8 вопросов разбери, где я был(а) конкретен, а где расплывчат."},
+{t:"Улучшенная версия",g:"Соберите блоки, перепишите с учётом проверки. Читайте вслух: фразы, на которых спотыкаетесь, замените.",fin:1,
+f:[["ch2","Что изменил(а) по сравнению с v1","",3],["fin","Улучшенное письмо","Исправьте логику, уберите повторы, добавьте имя и дату. ИИ допустим только для проверки грамматики.",18,0]],
+p:"Исправь в моём тексте только грамматику, орфографию и явные ошибки английского. Не меняй смысл и мои выражения. Покажи правки: было → стало → почему. Неестественные фразы не переписывай, а предложи 2 варианта."}];
+let st={},cur=0;
+try{st=JSON.parse(localStorage.getItem("mlw")||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem("mlw",JSON.stringify(st))}catch(e){}};
+const wc=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
+const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const $=i=>document.getElementById(i);
+function cnt(k,b){const n=wc(st[k]),e=document.querySelector('[data-c="'+k+'"]');if(!e)return;
+ e.textContent=n+" слов"+(b?" (цель "+b[0]+"–"+b[1]+")":"");e.className="c"+(b&&n?(n>=b[0]&&n<=b[1]?" ok":" no"):"")}
+function prog(){let t=0,d=0;S.forEach(s=>(s.f||[]).forEach(f=>{t++;if(wc(st[f[0]]))d++}));$("pb").style.width=(t?100*d/t:0)+"%"}
+function R(){
+ $("nav").innerHTML=S.map((s,i)=>'<button data-s="'+i+'" class="'+(i==cur?"on":"")+'">'+(i+1)+". "+s.t+"</button>").join("");
+ const s=S[cur];
+ let h='<div class="card"><h2>Шаг '+(cur+1)+". "+s.t+'</h2><div class="goal">'+s.g+"</div>";
+ if(s.ex)h+='<div class="ex">'+s.ex+"</div>";
+ (s.f||[]).forEach(f=>{h+='<label>'+f[1]+(f[2]?"<small>"+f[2]+"</small>":"")+'<textarea data-k="'+f[0]+'" rows="'+f[3]+'">'+esc(st[f[0]])+'</textarea><span class="c" data-c="'+f[0]+'"></span></label>'});
+ (s.ck||[]).forEach((c,i)=>{h+='<label class="ck"><input type="checkbox" data-ck="'+cur+"_"+i+'"'+(st["ck"+cur+"_"+i]?" checked":"")+"> "+c+"</label>"});
+ if(s.an||s.fin)h+='<button class="btn" id="an">Проверить письмо</button><button class="btn g" id="ap">Копировать промпт для ИИ-проверки</button><div id="rp"></div>';if(s.fin)h+='<button class="btn" id="as">Собрать из блоков</button><button class="btn g" id="cf">Копировать</button><button class="btn g" id="pt">Печать / PDF</button>';
+ h+='<details><summary>Промпт для ИИ</summary><p class="sub">Сначала вставьте в новый чат стартовый промпт, затем этот. Не передавайте паспорт и контакты.</p><pre>'+esc(s.p)+'</pre><button class="btn g" data-cp="1">Копировать этот</button><button class="btn g" data-cp="0">Копировать стартовый</button></details>';
+ h+='</div><div class="nv"><button class="btn g" id="pv"'+(cur?"":" disabled")+'>Назад</button><button class="btn" id="nx"'+(cur<S.length-1?"":" disabled")+'>Далее</button></div>';
+ $("m").innerHTML=h;
+ (s.f||[]).forEach(f=>cnt(f[0],f[4]));
+ const lm=st.lim;if(s.fin&&lm&&/(\d{3,4})/.test(lm)){const e=document.querySelector('[data-c="fin"]');if(e)e.dataset.lim=RegExp.$1}
+ prog()}
+async function cp(t,b){try{await navigator.clipboard.writeText(t);b.textContent="Скопировано"}catch(e){b.textContent="Выделите и скопируйте вручную"}}
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.value;sv();
+ const f=S.flatMap(s=>s.f||[]).find(x=>x[0]==k);cnt(k,f&&f[4]);if(k=="fin")$("pr").textContent=st.fin;prog()});
+document.addEventListener("change",e=>{const k=e.target.dataset.ck;if(k){st["ck"+k]=e.target.checked;sv()}});
+document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
+ if(d.s!==undefined){cur=+d.s;R()}
+ else if(t.id=="nx"){cur++;R();scrollTo(0,0)}
+ else if(t.id=="pv"){cur--;R();scrollTo(0,0)}
+ else if(d.cp!==undefined)cp(d.cp=="1"?S[cur].p:BASE,t);
+ else if(t.id=="as"){st.fin=["b1","b2","b3","b4","b5","b6","b7"].map(k=>st[k]||"").filter(Boolean).join("\n\n");sv();R()}
+ else if(t.id=="an")runAn();else if(t.id=="ap")cp(promptAn(),t);else if(t.id=="cf")cp(st.fin||"",t);
+ else if(t.id=="pt"){$("pr").textContent=st.fin||"";print()}
+ else if(t.id=="rs"&&confirm("Удалить все ваши ответы?")){st={};sv();cur=0;R()}});
+const letter=()=>st.fin&&st.fin.trim()?st.fin:["b1","b2","b3","b4","b5","b6","b7"].map(k=>st[k]||"").join("\n\n").trim();
+const tk=s=>s.toLowerCase().match(/[\p{L}\p{N}'’]+/gu)||[];
+const ng=(w,n)=>{const r=new Set();for(let i=0;i+n<=w.length;i++)r.add(w.slice(i,i+n).join(" "));return r};
+const sn=t=>t.replace(/\n+/g," ").split(/(?<=[.!?])\s+/).filter(x=>x.trim());
+const CL=[[/since (my )?childhood|from a young age|ever since i was|dream(ed)? (of|to)|с детства/i,"Фраза про «мечту с детства» есть в тысячах писем. Замените конкретной сценой."],
+[/one of the (best|top|leading)|prestigious|world-class|renowned|один из лучших|престижн/i,"Общая похвала вузу. Назовите курс, лабораторию или профессора."],
+[/passionate|passion for|страстн/i,"Слово «passionate» ничего не доказывает. Покажите поступок или результат."],
+[/fast-paced|rapidly (changing|evolving)|globali[sz]ed world|in today['’]?s|в современном мире/i,"Вводная про «современный мир». Начните со своей истории."],
+[/i am writing to|i would like to (apply|express)|unique opportunity|make the world a better place|cutting-edge|state-of-the-art/i,"Шаблонная фраза. Скажите прямо, что и почему."],
+[/hard-?working|team player|fast learner|quick learner|good communication/i,"Самооценка без доказательств. Подтвердите фактом."],
+[/\b(delve|tapestry|testament|multifaceted|pivotal|foster|embark|realm|underscore|leverage|harness|invaluable)\w*/i,"Слово из «машинного» словаря. Замените простым."]];
+const STOCK=["i am writing to express my interest in the program","i believe that this program will provide me with the knowledge and skills","i am confident that my background and experience make me a strong candidate","this opportunity will allow me to contribute to society","i have always been passionate about","i am eager to learn from world-class professors","the interdisciplinary approach of the program aligns perfectly with my career goals","i look forward to the opportunity to contribute to your academic community","my goal is to return to my country and contribute to its development","every summer the dust from the open-pit mines turned the sky orange"];
+function runAn(){
+ const T=letter(),el=$("rp");
+ if(wc(T)<60){el.innerHTML='<p class="sub">Сначала напишите блоки письма (шаг «Блоки v1») или улучшенную версию.</p>';return}
+ const I=[],add=(w,t,m,q)=>I.push({w,t,m,q:q||""});
+ const SS=sn(T),W=tk(T),n=wc(T),lens=SS.map(wc),mean=lens.reduce((a,b)=>a+b,0)/lens.length;
+ CL.forEach(([re,m])=>{for(const x of T.matchAll(new RegExp(re.source,"gi")))add(2,"Клише",m,x[0])});
+ const sd=Math.sqrt(lens.reduce((a,b)=>a+(b-mean)**2,0)/lens.length);
+ if(SS.length>=8&&sd/mean<0.4)add(2,"Ровный ритм","Предложения почти одной длины, как часто бывает в машинном тексте. Добавьте короткие фразы и одну длинную мысль.","средняя длина "+mean.toFixed(0)+" слов, разброс "+sd.toFixed(1));
+ const tr=(T.match(/\b(moreover|furthermore|additionally|in conclusion|overall|ultimately)\b/gi)||[]);if(tr.length>=3)add(2,"Много связок","Связки вроде «Moreover/Furthermore» повторяются. Уберите, где мысль и так ясна.",tr.join(", "));
+ if((T.match(/—/g)||[]).length>3)add(1,"Много тире","Больше трёх длинных тире. Часть замените точкой или запятой.");
+ if((T.match(/\b\w+, \w+,? and \w+/g)||[]).length>3)add(1,"Тройные перечисления","Много перечислений «A, B and C». Оставьте самое важное.");
+ if(SS.filter(x=>/^I\s/.test(x)).length/SS.length>0.45)add(1,"Повтор начала","Почти каждое предложение начинается с «I». Перестройте часть предложений.");
+ const st2={};SS.forEach(x=>{const k=x.split(/\s+/).slice(0,2).join(" ").toLowerCase();st2[k]=(st2[k]||0)+1});
+ Object.entries(st2).filter(([k,v])=>v>=3&&k.split(" ")[0]!=="i").forEach(([k,v])=>add(1,"Одинаковое начало","Начало «"+k+"» повторяется "+v+" раза."));
+ if((T.match(/\d+/g)||[]).length<2)add(2,"Мало конкретики","В тексте почти нет цифр. Добавьте количество, срок или результат.");
+ const CAP=T.match(/(?<=[\p{Ll},;:]\s)\p{Lu}[\p{L}-]+/gu)||[];
+ if(CAP.length<3)add(2,"Мало имён и названий","Назовите курсы, лабораторию, профессора, проект.");
+ if(!/(return|back to|after (graduat|my)|вернусь|вернуться)/i.test(T))add(2,"Нет плана после","Не видно, куда вы вернётесь и что сделаете. Добавьте конкретный первый шаг.");
+ const lm=+((String(st.lim||"").match(/\b(\d{3,4})\b/)||[])[1]||0);
+ if(lm&&n>lm)add(3,"Превышен лимит","В тексте "+n+" слов, лимит "+lm+". Сократите.");else if(n>650)add(1,"Длинный текст",n+" слов. Для одной страницы нужно около 450–550.");else if(n<300)add(1,"Короткий текст",n+" слов. Возможно, не хватает блоков.");
+ const cvw=tk(st.cv||"");
+ if(cvw.length>30){const g=ng(cvw,5),sh=[...ng(W,5)].filter(x=>g.has(x));if(sh.length)add(sh.length>=3?3:1,"Пересказ CV","Фрагменты совпадают с вашим CV. Напишите, чему вас это научило, а не что вы делали.",sh.slice(0,2).join(" … "))}
+ const g2=new Set();STOCK.forEach(p=>ng(tk(p),4).forEach(x=>g2.add(x)));
+ const s2=[...ng(W,4)].filter(x=>g2.has(x));if(s2.length>=2)add(3,"Совпадение с типовыми шаблонами","Есть фразы из известных шаблонных писем и примеров. Перепишите их своими словами.",s2.slice(0,3).join("; "));
+ const facts=((st.fa||"")+" "+["stip","k1","k2","k3","pf","gp","co"].map(k=>st[k]||"").join(" ")).toLowerCase();
+ if(wc(st.fa)<5)add(1,"Банк фактов пуст","Заполните шаг «Банк фактов»: без него нельзя сверить письмо.");
+ else{[...new Set(T.match(/\d[\d.,%]*\d%?|\d/g)||[])].filter(x=>!facts.includes(x)).forEach(x=>add(2,"Цифра без подтверждения","Этой цифры нет в банке фактов. Добавьте факт с подтверждением или уберите.",x));
+ const nm=[...new Set(CAP)].filter(x=>!facts.includes(x.toLowerCase())).slice(0,6);if(nm.length)add(1,"Имена не из банка","Убедитесь, что сможете подтвердить: "+nm.join(", ")+".")}
+ I.sort((a,b)=>b.w-a.w);window.RP=I;
+ const tot=I.reduce((a,b)=>a+b.w,0),rk=tot<4?"низкий":tot<9?"средний":"высокий";
+ el.innerHTML='<div class="card"><b>Риск шаблонности: '+rk+'</b> ('+tot+' б., '+n+' слов)<p class="sub">Эвристика: она ищет признаки, а не доказывает авторство. Для оригинальности по интернету вставьте 2–3 ваших самых характерных предложения в кавычках в поисковик, а для формальной проверки используйте средство вашего вуза.</p>'+(I.length?I.map(i=>'<div class="ck"><span>⚠</span><div><b>'+esc(i.t)+'.</b> '+esc(i.m)+(i.q?'<br><i>«'+esc(i.q)+'»</i>':'')+'</div></div>').join(""):'<p>Явных проблем не найдено. Это не гарантия: прочтите текст вслух.</p>')+'</div>';
+}
+function promptAn(){return "Ты наставник по мотивационным письмам. Вот мой текст:\n[вставьте письмо]\n\nАвтопроверка нашла:\n"+((window.RP||[]).map(i=>"- "+i.t+": "+i.m+(i.q?" («"+i.q+"»)":"")).join("\n")||"- (сначала нажмите «Проверить письмо»)")+"\n\nНе переписывай текст и ничего не выдумывай. По каждому замечанию задай мне один вопрос, который поможет заменить общую фразу конкретным фактом из моей жизни."}
+R();
+</script></body></html>
